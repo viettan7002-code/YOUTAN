@@ -926,7 +926,7 @@ document.addEventListener("keydown", (e) => {
 // ---------------------------------------------------------------- pages
 const searchBox = (q = "") => `<form class="m-search" role="search">${icon("search")}
   <input name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="${$t("노래, 앨범, 아티스트 검색")}" value="${esc(q)}" aria-label="${$t("음악 검색")}">
-  ${q ? `<a class="ib m-sclear" href="/feed/music" data-nav aria-label="${$t("지우기")}">${icon("close")}</a>` : ""}</form>`;
+  ${q ? `<a class="ib m-sclear" href="/feed/music" data-nav aria-label="${$t("지우기")}">${icon("close")}</a>` : ""}<button type="button" class="ib round m-voice" aria-label="${$t("음성으로 검색")}">${icon("mic")}</button></form>`;
 function bindSearch(page) {
   const f = $(".m-search", page);
   f.addEventListener("submit", (e) => {

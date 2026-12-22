@@ -112,7 +112,7 @@ function applyTheme() {
   document.documentElement.dataset.theme = t;
   const two = !glass && String(settings.look) !== "1";
   document.documentElement.dataset.look = two ? "2" : "1";
-  $('meta[name="theme-color"]').content = t === "dark" ? (two ? "#0b0d16" : "#0f0f0f") : (two ? "#f7f8fc" : "#ffffff");
+  $('meta[name="theme-color"]').content = glass ? (t === "dark" ? "#0f0f0f" : "#ffffff") : (t === "dark" ? "#2b2f33" : "#cfd3d6");
 }
 applyTheme();
 matchMedia("(prefers-color-scheme: light)").addEventListener("change", applyTheme);
@@ -228,10 +228,10 @@ function doSearch() {
   if (pl) return navigate(`/playlist?list=${pl[1]}`);
   navigate(`/results?search_query=${encodeURIComponent(v)}`);
 }
-// voice search (Chrome / Edge / Safari)
+// voice search (Chrome / Edge / Safari); button stays visible with a notice when unsupported
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (!SR) $("#voice").hidden = true;
-$("#voice").onclick = () => {
+function startVoice(input, submit) {
+  if (!SR) return toast($t("음성으로 검색") + ": Chrome / Edge / Safari");
   const r = new SR();
   r.lang = LOCALE.split("-u-")[0];   // without the Arabic -u-ca-…-nu-latn: speech recognition wants a plain tag
   r.interimResults = true;
@@ -239,12 +239,19 @@ $("#voice").onclick = () => {
   r.onresult = (e) => {
     const t = [...e.results].map((x) => x[0].transcript).join("");
     box.querySelector(".v-text").textContent = t;
-    if (e.results[e.results.length - 1].isFinal) { close(); q.value = t; doSearch(); }
+    if (e.results[e.results.length - 1].isFinal) { close(); input.value = t; submit(); }
   };
   r.onerror = () => { box.querySelector(".v-text").textContent = $t("다시 말씀해 주세요"); setTimeout(close, 1200); };
   r.onend = () => setTimeout(close, 800);
-  r.start();
-};
+  try { r.start(); } catch { box.querySelector(".v-text").textContent = $t("다시 말씀해 주세요"); setTimeout(close, 1200); }
+}
+$("#voice").onclick = () => startVoice(q, doSearch);
+document.addEventListener("click", (e) => {
+  const mv = e.target.closest(".m-voice");
+  if (!mv) return;
+  const f = mv.closest("form");
+  if (f?.q) startVoice(f.q, () => f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event("submit", { cancelable: true })));
+});
 $("#msearch").onclick = () => { document.body.classList.add("msearch"); q.focus(); };
 $("#mback").onclick = () => { document.body.classList.remove("msearch"); q.blur(); };
 
