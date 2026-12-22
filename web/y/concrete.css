@@ -1,0 +1,464 @@
+/* Concrete Grey Embossed Theme ("xám xi măng nổi khối viền chỉ cam")
+   Layered after app.css and spatial.css so the original stylesheets stay untouched.
+   Scoped to html:not(.spatial) so the Glass themes remain available in Settings. */
+
+/* ------------------------------------------------ palette & embossed tokens */
+html:not(.spatial),
+html:not(.spatial)[data-look="2"] {
+  --bg: #cfd3d6;
+  --bg2: #d8dcdf;
+  --box: #c3c7cb;
+  --box2: #dbe0e4;
+  --pop: #d8dcdf;
+  --chip: #d4d8dc;
+  --chip-h: #dfe3e7;
+  --chip-on: #23272b;
+  --chip-on-fg: #ff8c3a;
+  --hover: #dfe3e6;
+  --line: rgba(232, 93, 4, .42);
+  --input: #c3c7cb;
+  --input-line: rgba(232, 93, 4, .75);
+  --sbtn: #d6dadd;
+  --fg: #1b1f23;
+  --fg2: #464f57;
+  --fg3: #5b656e;
+  --red: #e85d04;
+  --blue: #d9480f;
+  --acc: #e85d04;
+  --acc-soft: rgba(232, 93, 4, .14);
+  --orange: #e85d04;
+  --orange-bright: #ff6b1a;
+  --orange-line: rgba(232, 93, 4, .78);
+  --orange-line-dim: rgba(232, 93, 4, .48);
+  --glass: rgba(216, 220, 223, .92);
+  --shadow: 6px 6px 14px rgba(32, 36, 40, .28), -4px -4px 10px rgba(255, 255, 255, .62), 0 0 0 1px var(--orange-line);
+  --shadow-1: 3px 3px 7px rgba(32, 36, 40, .22), -2px -2px 5px rgba(255, 255, 255, .58);
+  --shadow-2: 5px 5px 12px rgba(32, 36, 40, .28), -3px -3px 8px rgba(255, 255, 255, .66);
+  --emboss: 4px 4px 9px rgba(32, 36, 40, .26), -3px -3px 7px rgba(255, 255, 255, .6), inset 1px 1px 0 rgba(255, 255, 255, .55);
+  --emboss-hover: 6px 6px 13px rgba(32, 36, 40, .32), -4px -4px 9px rgba(255, 255, 255, .68), inset 1px 1px 0 rgba(255, 255, 255, .65);
+  --emboss-sm: 2px 2px 5px rgba(32, 36, 40, .24), -2px -2px 4px rgba(255, 255, 255, .58), inset 1px 1px 0 rgba(255, 255, 255, .5);
+  --emboss-in: inset 3px 3px 6px rgba(32, 36, 40, .26), inset -2px -2px 5px rgba(255, 255, 255, .55);
+  --concrete-tex: radial-gradient(circle at 18% 22%, rgba(255, 255, 255, .28), transparent 45%),
+                  radial-gradient(circle at 82% 78%, rgba(45, 50, 56, .12), transparent 48%),
+                  linear-gradient(145deg, #d5d9dc 0%, #c8cdd1 100%);
+  color-scheme: light;
+}
+
+html:not(.spatial)[data-theme="dark"],
+html:not(.spatial)[data-look="2"][data-theme="dark"] {
+  --bg: #2b2f33;
+  --bg2: #34393e;
+  --box: #22262a;
+  --box2: #393f45;
+  --pop: #31363b;
+  --chip: #353a40;
+  --chip-h: #40464d;
+  --chip-on: #ff7a1a;
+  --chip-on-fg: #181a1c;
+  --hover: #3e444b;
+  --line: rgba(255, 122, 26, .42);
+  --input: #22262a;
+  --input-line: rgba(255, 122, 26, .78);
+  --sbtn: #353a40;
+  --fg: #edf0f2;
+  --fg2: #b4bcc4;
+  --fg3: #8c959e;
+  --red: #ff7a1a;
+  --blue: #ff9240;
+  --acc: #ff7a1a;
+  --acc-soft: rgba(255, 122, 26, .18);
+  --orange: #ff7a1a;
+  --orange-bright: #ff9240;
+  --orange-line: rgba(255, 122, 26, .8);
+  --orange-line-dim: rgba(255, 122, 26, .48);
+  --glass: rgba(52, 57, 62, .92);
+  --shadow: 6px 6px 16px rgba(0, 0, 0, .55), -3px -3px 8px rgba(255, 255, 255, .06), 0 0 0 1px var(--orange-line);
+  --shadow-1: 3px 3px 7px rgba(0, 0, 0, .48), -2px -2px 5px rgba(255, 255, 255, .05);
+  --shadow-2: 5px 5px 14px rgba(0, 0, 0, .58), -2px -2px 6px rgba(255, 255, 255, .07);
+  --emboss: 4px 4px 10px rgba(0, 0, 0, .52), -2px -2px 6px rgba(255, 255, 255, .06), inset 1px 1px 0 rgba(255, 255, 255, .08);
+  --emboss-hover: 6px 6px 14px rgba(0, 0, 0, .62), -3px -3px 8px rgba(255, 255, 255, .08), inset 1px 1px 0 rgba(255, 255, 255, .12);
+  --emboss-sm: 2px 2px 5px rgba(0, 0, 0, .48), -1px -1px 4px rgba(255, 255, 255, .06), inset 1px 1px 0 rgba(255, 255, 255, .07);
+  --emboss-in: inset 3px 3px 6px rgba(0, 0, 0, .52), inset -2px -2px 5px rgba(255, 255, 255, .05);
+  --concrete-tex: radial-gradient(circle at 18% 22%, rgba(255, 255, 255, .05), transparent 45%),
+                  radial-gradient(circle at 82% 78%, rgba(0, 0, 0, .28), transparent 48%),
+                  linear-gradient(145deg, #32363b 0%, #26292d 100%);
+  color-scheme: dark;
+}
+
+/* subtle architectural concrete backdrop */
+html:not(.spatial),
+html:not(.spatial) body {
+  background-color: var(--bg);
+  background-image: var(--concrete-tex);
+  background-attachment: fixed;
+}
+
+/* loading bar in signature orange */
+html:not(.spatial) #topbar { background: var(--orange); }
+
+/* ------------------------------------------------ header & navigation */
+html:not(.spatial) #mast {
+  background: var(--glass);
+  border-bottom: 1px solid var(--orange-line);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+html:not(.spatial)[data-theme="dark"] #mast {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+html:not(.spatial) .m-start .ib,
+html:not(.spatial) .m-end .ib:not(.acct),
+html:not(.spatial) #mback {
+  background: var(--bg2);
+  border: 1px solid var(--orange-line-dim);
+  box-shadow: var(--emboss-sm);
+  transition: transform .12s ease, border-color .15s ease, box-shadow .15s ease;
+}
+html:not(.spatial) .m-start .ib:hover,
+html:not(.spatial) .m-end .ib:not(.acct):hover,
+html:not(.spatial) #mback:hover {
+  border-color: var(--orange);
+  box-shadow: var(--emboss);
+}
+html:not(.spatial) .m-start .ib:active,
+html:not(.spatial) .m-end .ib:not(.acct):active,
+html:not(.spatial) #mback:active {
+  box-shadow: var(--emboss-in);
+  transform: translateY(1px);
+}
+html:not(.spatial) .acct span {
+  background: linear-gradient(135deg, #e85d04, #495057);
+  border: 1px solid var(--orange-line);
+  box-shadow: var(--emboss-sm);
+}
+
+/* side rail & full drawer */
+html:not(.spatial) #mguide {
+  background: var(--bg2);
+  border-right: 1px solid var(--orange-line);
+  box-shadow: 3px 0 10px rgba(0, 0, 0, .12);
+}
+html:not(.spatial) #mguide a .ic {
+  border: 1px solid transparent;
+}
+html:not(.spatial) #mguide a.act .ic {
+  background: var(--acc-soft);
+  color: var(--orange);
+  border: 1px solid var(--orange-line);
+  box-shadow: var(--emboss-sm);
+}
+html:not(.spatial) #guide {
+  background: var(--bg2);
+  border-right: 1px solid var(--orange-line);
+  box-shadow: var(--emboss-hover);
+}
+html:not(.spatial) .gi {
+  border: 1px solid transparent;
+}
+html:not(.spatial) .gi.act {
+  background: var(--acc-soft);
+  border-color: var(--orange-line);
+  box-shadow: var(--emboss-sm);
+}
+html:not(.spatial) .gi.act .ic { color: var(--orange); }
+
+/* bottom navigation on mobile */
+html:not(.spatial) #bnav {
+  background: var(--glass);
+  border-top: 1px solid var(--orange-line);
+  box-shadow: 0 -3px 10px rgba(0, 0, 0, .16);
+}
+html:not(.spatial) #bnav a.act .ic {
+  background: var(--acc-soft);
+  color: var(--orange);
+  border: 1px solid var(--orange-line);
+  box-shadow: var(--emboss-sm);
+}
+
+/* ------------------------------------------------ search bar + embedded mic */
+html:not(.spatial) #sform {
+  border: 1px solid var(--orange-line);
+  border-radius: 23px;
+  background: var(--input);
+  box-shadow: var(--emboss-in), 0 1px 0 rgba(255, 255, 255, .28);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+html:not(.spatial) #sform:focus-within {
+  border-color: var(--orange-bright);
+  box-shadow: var(--emboss-in), 0 0 0 2px var(--acc-soft);
+}
+html:not(.spatial) .sbox {
+  height: 42px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 22px 0 0 22px;
+  padding: 0 4px 0 10px;
+}
+html:not(.spatial) .sbtn {
+  height: 42px;
+  width: 54px;
+  border: 0;
+  border-left: 1px solid var(--orange-line-dim);
+  background: var(--sbtn);
+  border-radius: 0 22px 22px 0;
+  color: var(--orange);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .4);
+  transition: background-color .15s ease, color .15s ease;
+}
+html:not(.spatial)[data-theme="dark"] .sbtn {
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .07);
+}
+html:not(.spatial) .sbtn:hover {
+  background: var(--acc-soft);
+  color: var(--orange-bright);
+}
+/* mic button sits inside the search bar on both desktop and mobile */
+html:not(.spatial) #voice,
+html:not(.spatial) .m-voice {
+  width: 34px;
+  height: 34px;
+  margin-inline-end: 4px;
+  border-radius: 50%;
+  background: var(--bg2);
+  color: var(--orange);
+  border: 1px solid var(--orange-line-dim);
+  box-shadow: var(--emboss-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  position: relative;
+  transition: transform .12s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+html:not(.spatial) #voice .ic,
+html:not(.spatial) .m-voice .ic {
+  width: 20px;
+  height: 20px;
+}
+html:not(.spatial) #voice:hover,
+html:not(.spatial) .m-voice:hover {
+  background: var(--acc-soft);
+  border-color: var(--orange);
+  box-shadow: var(--emboss);
+}
+html:not(.spatial) #voice:active,
+html:not(.spatial) .m-voice:active {
+  box-shadow: var(--emboss-in);
+  transform: scale(.94);
+}
+html:not(.spatial) #sugg {
+  top: 48px;
+  left: -1px;
+  right: -55px;
+  background: var(--pop);
+  border: 1px solid var(--orange-line);
+  box-shadow: var(--emboss-hover);
+}
+html:not(.spatial) .m-search {
+  background: var(--input);
+  border: 1px solid var(--orange-line);
+  box-shadow: var(--emboss-in);
+}
+html:not(.spatial) .m-search:focus-within {
+  border-color: var(--orange-bright);
+  box-shadow: var(--emboss-in), 0 0 0 2px var(--acc-soft);
+  background: var(--input);
+}
+
+/* keep the mic button visible on mobile search too */
+@media (max-width: 792px) {
+  html:not(.spatial) body.msearch #voice { display: inline-flex; }
+}
+/* voice listening modal ring matches the orange accent */
+html:not(.spatial) .v-mic .ic {
+  background: var(--orange);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 6px var(--acc-soft);
+}
+@keyframes concretePulse {
+  50% { box-shadow: 0 0 0 18px rgba(232, 93, 4, .22); }
+}
+html:not(.spatial) .v-mic .ic { animation: concretePulse 1.2s infinite; }
+
+/* ------------------------------------------------ chips, pills & buttons */
+html:not(.spatial) .chips {
+  background: var(--glass);
+  border-bottom: 1px solid var(--orange-line-dim);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+}
+html:not(.spatial) .chips.small {
+  background: none;
+  border-bottom: 0;
+  box-shadow: none;
+}
+html:not(.spatial) .chip,
+html:not(.spatial) .pill,
+html:not(.spatial) .seg-btn {
+  background: var(--chip);
+  border: 1px solid var(--orange-line-dim);
+  box-shadow: var(--emboss-sm);
+  transition: transform .12s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+html:not(.spatial) .chip:hover,
+html:not(.spatial) .pill:hover {
+  background: var(--chip-h);
+  border-color: var(--orange);
+  box-shadow: var(--emboss);
+}
+html:not(.spatial) .chip:active,
+html:not(.spatial) .pill:active {
+  box-shadow: var(--emboss-in);
+  transform: translateY(1px);
+}
+html:not(.spatial) .chip.on {
+  background: var(--chip-on);
+  color: var(--chip-on-fg);
+  border-color: var(--orange);
+  box-shadow: var(--emboss-in);
+}
+html:not(.spatial) .subbtn {
+  background: var(--orange);
+  color: #fff;
+  border: 1px solid var(--orange-bright);
+  box-shadow: var(--emboss-sm);
+}
+html:not(.spatial) .subbtn:hover {
+  background: var(--orange-bright);
+  box-shadow: var(--emboss);
+}
+html:not(.spatial) .subbtn.on {
+  background: var(--chip);
+  color: var(--fg);
+  border-color: var(--orange-line);
+  box-shadow: var(--emboss-in);
+}
+
+/* ------------------------------------------------ embossed cards & panels */
+html:not(.spatial) .vgrid .card.grid,
+html:not(.spatial) .shorts-row .card.short,
+html:not(.spatial) .shorts-grid .card.short {
+  background: var(--bg2);
+  border: 1px solid var(--orange-line);
+  border-radius: 18px;
+  padding: 8px 8px 12px;
+  box-shadow: var(--emboss);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+html:not(.spatial) .vgrid .card.grid:hover,
+html:not(.spatial) .shorts-row .card.short:hover,
+html:not(.spatial) .shorts-grid .card.short:hover {
+  transform: translateY(-2px);
+  border-color: var(--orange-bright);
+  box-shadow: var(--emboss-hover);
+}
+html:not(.spatial) .vgrid .card.grid .th,
+html:not(.spatial) .shorts-row .card.short .th,
+html:not(.spatial) .shorts-grid .card.short .th {
+  border-radius: 12px;
+  border: 1px solid var(--orange-line-dim);
+}
+html:not(.spatial) .card.row,
+html:not(.spatial) .card.chan,
+html:not(.spatial) .card.compact {
+  background: var(--bg2);
+  border: 1px solid var(--orange-line-dim);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: var(--emboss-sm);
+}
+html:not(.spatial) .card.row:hover,
+html:not(.spatial) .card.chan:hover,
+html:not(.spatial) .card.compact:hover {
+  border-color: var(--orange);
+  box-shadow: var(--emboss);
+}
+html:not(.spatial) .card.compact { padding-right: 28px; }
+html:not(.spatial) .card.row .dots,
+html:not(.spatial) .card.compact .dots { right: 6px; top: 8px; }
+html:not(.spatial) .vgrid { row-gap: 24px; }
+
+/* watch page, panels, settings, playlists, popups, dialogs */
+html:not(.spatial) .w-slot {
+  border: 1px solid var(--orange-line);
+  box-shadow: var(--emboss);
+}
+html:not(.spatial) .w-desc,
+html:not(.spatial) .w-comments.teaser,
+html:not(.spatial) .glance,
+html:not(.spatial) .post,
+html:not(.spatial) .hs,
+html:not(.spatial) .banner,
+html:not(.spatial) .pl-hero {
+  background: var(--bg2);
+  border: 1px solid var(--orange-line);
+  box-shadow: var(--emboss);
+}
+html:not(.spatial) .sx-rows > *,
+html:not(.spatial) .rgroup > .grow {
+  background: var(--bg2);
+  border: 1px solid var(--orange-line-dim);
+  box-shadow: var(--emboss-sm);
+}
+html:not(.spatial) #popup,
+html:not(.spatial) .dlg,
+html:not(.spatial) #mini,
+html:not(.spatial) #party,
+html:not(.spatial) .sheet-in {
+  background: var(--pop);
+  border: 1px solid var(--orange-line);
+  box-shadow: var(--emboss-hover);
+}
+html:not(.spatial) #mbar {
+  background: var(--glass);
+  border-top: 1px solid var(--orange-line);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, .2);
+}
+html:not(.spatial) .resume i,
+html:not(.spatial) .h2-c-th i {
+  background: var(--orange);
+}
+html:not(.spatial) .badge {
+  background: var(--orange);
+  border-color: var(--bg2);
+}
+
+/* RTL adjustments for the embedded search bar & mic */
+html[dir="rtl"]:not(.spatial) .sbox {
+  border-radius: 0 22px 22px 0;
+  padding: 0 10px 0 4px;
+}
+html[dir="rtl"]:not(.spatial) .sbtn {
+  border-left: 0;
+  border-right: 1px solid var(--orange-line-dim);
+  border-radius: 22px 0 0 22px;
+}
+html[dir="rtl"]:not(.spatial) #sugg {
+  left: -55px;
+  right: -1px;
+}
+html[dir="rtl"]:not(.spatial) #mguide {
+  border-right: 0;
+  border-left: 1px solid var(--orange-line);
+}
+html[dir="rtl"]:not(.spatial) #guide {
+  border-right: 0;
+  border-left: 1px solid var(--orange-line);
+}
+html[dir="rtl"]:not(.spatial) .card.compact {
+  padding-right: 10px;
+  padding-left: 28px;
+}
+html[dir="rtl"]:not(.spatial) .card.row .dots,
+html[dir="rtl"]:not(.spatial) .card.compact .dots {
+  right: auto;
+  left: 6px;
+}
+
+/* TV mode: keep layout calm and keep mic hidden on TV remotes */
+html.tv:not(.spatial) #voice,
+html.tv:not(.spatial) .m-voice {
+  display: none !important;
+}
+html.tv:not(.spatial) :is(a, button, input, select, [data-tvfocus]):focus {
+  outline-color: var(--orange-bright);
+}
